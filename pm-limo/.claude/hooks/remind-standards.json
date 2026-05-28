@@ -1,0 +1,11 @@
+{
+  "keywords": [
+    "PRD", "原型", "调研", "方案", "文档", "竞品", "需求", "门禁", "质量",
+    "HTML 聚合", "聚合页", "PM ", "产出", "报告", "落地页", "文案", "润色",
+    "改稿", "重写", "迭代", "章节", "补 ", "优化",
+    "公众号", "文章", "推文", "种草", "小红书",
+    "用户旅程", "用户画像", "persona", "需求分析",
+    "landing page", "GTM", "增长", "运营", "知识付费"
+  ],
+  "reminder": "[规范自动提醒｜本轮可能涉及 PM 产出物]\n修改 projects/ 下的 PRD / 原型 / 调研报告前，先 Read 对应规范 SKILL.md：\n- 写/改 PRD、调研、原型 → .claude/skills/planning/pm-output-standards/SKILL.md（含质量门禁、文件结构、HTML 聚合）\n- 中文长文/文案 → .claude/skills/utils/humanizer-zh/SKILL.md（去 AI 味）\n- 高保真原型 → .claude/skills/design/ux-design-pro/SKILL.md（品牌资产 5 步 + Playwright 验证）\n- 知识付费/增长 → .claude/skills/growth/marketing-psychology/SKILL.md\n原则：改完过对应 quality-gates；不命中则忽略本提醒。"
+}

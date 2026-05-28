@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品产出物聚合页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        /* ========== 默认主题（GitHub 风格）========== */
+        :root[data-theme="default"] {
+            /* 主色调 */
+            --primary-color: #0969da;
+            --primary-hover: #0550ae;
+            
+            /* 背景色 */
+            --bg-body: #ffffff;
+            --bg-sidebar: #f6f8fa;
+            --bg-hover: #e1e4e8;
+            --bg-active: #0969da;
+            
+            /* 文字色 */
+            --text-primary: #1f2328;
+            --text-secondary: #656d76;
+            --text-active: #ffffff;
+            
+            /* 边框色 */
+            --border-color: #d0d7de;
+            
+            /* 阴影 */
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ========== Modern 主题（现代渐变）========== */
+        :root[data-theme="modern"] {
+            /* 主色调 */
+            --primary-color: #667eea;
+            --primary-hover: #5568d3;
+            
+            /* 背景色 */
+            --bg-body: #ffffff;
+            --bg-sidebar: #f8f9fc;
+            --bg-hover: rgba(102, 126, 234, 0.1);
+            --bg-active: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            
+            /* 文字色 */
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --text-active: #ffffff;
+            
+            /* 边框色 */
+            --border-color: #e2e8f0;
+            
+            /* 阴影 */
+            --shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        /* ========== Minimal 主题（极简黑白）========== */
+        :root[data-theme="minimal"] {
+            /* 主色调 */
+            --primary-color: #000000;
+            --primary-hover: #333333;
+            
+            /* 背景色 */
+            --bg-body: #ffffff;
+            --bg-sidebar: #fafafa;
+            --bg-hover: #f0f0f0;
+            --bg-active: #000000;
+            
+            /* 文字色 */
+            --text-primary: #000000;
+            --text-secondary: #666666;
+            --text-active: #ffffff;
+            
+            /* 边框色 */
+            --border-color: #e0e0e0;
+            
+            /* 阴影 */
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ========== 基础样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background: var(--bg-body);
+            color: var(--text-primary);
+        }
+
+        /* ========== 顶部工具栏 ========== */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .toolbar h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toolbar label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-right: 8px;
+        }
+
+        .toolbar select {
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .toolbar select:hover {
+            border-color: var(--primary-color);
+        }
+
+        .toolbar select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.1);
+        }
+
+        /* ========== 主布局 ========== */
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* ========== 侧边栏 ========== */
+        .sidebar {
+            width: 140px;  /* 侧边栏宽度：140px（经过用户反馈优化，平衡可读性和空间利用率） */
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .sidebar h2:first-child {
+            margin-top: 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: background 0.2s, color 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .sidebar li:hover {
+            background: var(--bg-hover);
+        }
+
+        .sidebar li.active {
+            background: var(--bg-active);
+            color: var(--text-active);
+            font-weight: 500;
+        }
+
+        /* Modern 主题激活项特殊处理 */
+        :root[data-theme="modern"] .sidebar li.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* ========== 内容区 ========== */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+            background: var(--bg-body);
+        }
+
+        .content-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* ========== Markdown 样式 ========== */
+        .markdown-body {
+            box-sizing: border-box;
+            min-width: 200px;
+        }
+
+        .markdown-body img {
+            max-width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .markdown-body iframe {
+            width: 100%;
+            height: 80vh;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                max-height: 40vh;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* ========== 滚动条样式 ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-sidebar);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部工具栏 -->
+    <div class="toolbar">
+        <h1>📦 产品产出物聚合页</h1>
+        <div class="toolbar-right">
+            <label for="theme-selector">主题：</label>
+            <select id="theme-selector">
+                <option value="default">Default（GitHub 风格）</option>
+                <option value="modern">Modern（现代渐变）</option>
+                <option value="minimal">Minimal（极简黑白）</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- 主布局 -->
+    <div class="container">
+        <!-- 侧边栏（动态生成） -->
+        <div class="sidebar" id="sidebar">
+            <h2>欢迎</h2>
+            <ul>
+                <li class="active" data-type="welcome">开始浏览</li>
+            </ul>
+        </div>
+
+        <!-- 内容区 -->
+        <div class="content">
+            <div class="content-inner">
+                <div class="markdown-body" id="markdown-content">
+                    <h1>欢迎查看产品产出物</h1>
+                    <p>请点击左侧导航栏查看各阶段产出物。</p>
+                    <hr>
+                    <h2>使用说明</h2>
+                    <ul>
+                        <li>点击左侧导航栏切换内容</li>
+                        <li>右上角可以切换主题风格</li>
+                        <li>支持查看 Markdown 文档、图表和原型</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== Markdown 文件内容（由生成脚本注入）==========
+        const markdownFiles = {
+            // 示例数据，实际由生成脚本替换
+            "solution.md": "# 方案设计文档\n\n## 背景与问题\n\n...",
+            "prd/PRD-v1.0.md": "# PRD 文档\n\n## 项目概述\n\n...",
+            "prototypes/README.md": "# 页面功能说明\n\n## 页面清单\n\n..."
+        };
+
+        // ========== 产出物清单（由生成脚本注入）==========
+        const outputFiles = {
+            // 探索性需求产出物
+            "research/root-cause-analysis.md": { title: "需求根本挖掘", type: "markdown" },
+            "research/competitor-notion-feature-analysis.md": { title: "竞品功能分析（Notion）", type: "markdown" },
+            "research/competitor-notion-ui-analysis.md": { title: "竞品 UI 分析（Notion）", type: "markdown" },
+            "research/opportunity-analysis.md": { title: "机会分析报告", type: "markdown" },
+            
+            // 确定性需求产出物
+            "solution.md": { title: "方案设计文档", type: "markdown" },
+            "prd/PRD-v1.0.md": { title: "PRD 文档", type: "markdown" },
+            "prototypes/index.html": { title: "原型主入口", type: "iframe" },
+            "prototypes/README.md": { title: "页面功能说明", type: "markdown" },
+            "diagrams/产品结构图.png": { title: "产品结构图", type: "image" },
+            "diagrams/产品流程图.png": { title: "产品流程图", type: "image" },
+            "diagrams/页面关系图.png": { title: "页面关系图", type: "image" },
+            
+            // 交接材料
+            "handoff/README.md": { title: "交接清单", type: "markdown" }
+        };
+
+        // ========== 动态生成侧边栏 ==========
+        function generateSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.innerHTML = '';
+
+            // 分类产出物
+            const categories = {
+                "深度调研": [],
+                "方案设计": [],
+                "PRD 输出": [],
+                "产品原型": [],
+                "交接材料": []
+            };
+
+            Object.keys(outputFiles).forEach(file => {
+                const item = outputFiles[file];
+                if (file.startsWith('research/')) {
+                    categories["深度调研"].push({ file, ...item });
+                } else if (file === 'solution.md') {
+                    categories["方案设计"].push({ file, ...item });
+                } else if (file.startsWith('prd/')) {
+                    categories["PRD 输出"].push({ file, ...item });
+                } else if (file.startsWith('prototypes/') || file.startsWith('diagrams/')) {
+                    categories["产品原型"].push({ file, ...item });
+                } else if (file.startsWith('handoff/')) {
+                    categories["交接材料"].push({ file, ...item });
+                }
+            });
+
+            // 渲染分类
+            Object.keys(categories).forEach(category => {
+                const items = categories[category];
+                if (items.length > 0) {
+                    const h2 = document.createElement('h2');
+                    h2.textContent = category;
+                    sidebar.appendChild(h2);
+
+                    const ul = document.createElement('ul');
+                    items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = item.title;
+                        li.setAttribute('data-file', item.file);
+                        li.setAttribute('data-type', item.type);
+                        li.addEventListener('click', loadFile);
+                        ul.appendChild(li);
+                    });
+                    sidebar.appendChild(ul);
+                }
+            });
+        }
+
+        // ========== 加载文件内容 ==========
+        function loadFile(event) {
+            const file = event.target.getAttribute('data-file');
+            const type = event.target.getAttribute('data-type');
+            const content = document.getElementById('markdown-content');
+
+            // 移除所有 active 状态
+            document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (type === 'iframe') {
+                content.innerHTML = `<iframe src="${file}"></iframe>`;
+            } else if (type === 'image') {
+                content.innerHTML = `<img src="${file}" alt="${event.target.textContent}">`;
+            } else if (type === 'markdown') {
+                const markdown = markdownFiles[file] || `# 文件未找到\n\n无法加载 ${file}`;
+                content.innerHTML = marked.parse(markdown);
+            }
+        }
+
+        // ========== 主题切换 ==========
+        document.getElementById('theme-selector').addEventListener('change', function() {
+            const theme = this.value;
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        });
+
+        // ========== 恢复用户偏好 ==========
+        const savedTheme = localStorage.getItem('theme') || 'default';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('theme-selector').value = savedTheme;
+
+        // ========== 初始化 ==========
+        generateSidebar();
+        
+        // 默认展示第一个文件
+        const firstItem = document.querySelector('.sidebar li[data-file]');
+        if (firstItem) {
+            firstItem.click();
+        }
+    </script>
+</body>
+</html>

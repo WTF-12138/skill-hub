@@ -11,6 +11,7 @@
 | Skill | 说明 | 触发词示例 |
 |---|---|---|
 | [nami-design](./nami-design/) | 「纳米P视频 / Nami.Ai / AIVibe」UI 设计规范（L3 完整态），以 `--nami-*` 命名空间隔离 TDesign | 纳米P、Nami.Ai、AIVibe、AI 视频、渐变品牌色、`--nami-*` |
+| [pm-limo](./pm-limo/) | 执行型 PM 智能体（完整项目）。36 个 skills + 6 个 agents + 7 个 commands，覆盖竞品调研、需求分析、PRD、原型、增长运营 | 调研、PRD、原型、竞品、需求、方案 |
 
 > 后续可继续添加 `tdesign-mobile-ui/`、`tdesign-web-ui/` 等 skill 到根目录。
 

@@ -1,0 +1,19 @@
+{
+  "projectName": "notion-knowledge-base",
+  "version": "v1.0",
+  "date": "20260513",
+  "description": "企业知识库管理系统",
+  "files": {
+    "README.md": "# Notion 知识库管理系统\n\n## 项目概述\n\n一个类似 Notion 的企业知识库管理系统。\n\n## 核心价值\n\n- 结构化知识管理\n- 协作编辑\n- 强大的搜索功能",
+    "solution.md": "# 方案设计\n\n## 方案 A：最快上线版\n\n- 基础编辑器\n- 文件夹结构\n- 简单权限控制\n\n## 方案 B：平衡版（推荐）\n\n- Markdown 编辑器\n- 多级目录\n- 角色权限\n- 全文搜索\n\n## 方案 C：完整版\n\n- 富文本编辑器\n- 数据库功能\n- 细粒度权限\n- AI 辅助搜索",
+    "prd/PRD-v1.0.md": "# PRD 文档 v1.0\n\n## 背景与问题\n\n企业知识分散在各个地方，查找困难。\n\n## 目标与成功指标\n\n- 90% 的文档迁移到知识库\n- 平均查找时间 < 30 秒\n\n## 功能范围\n\n- [ ] 文档编辑\n- [ ] 文件夹管理\n- [ ] 权限控制\n- [ ] 全文搜索",
+    "prototypes/README.md": "# 页面功能说明\n\n## 1. 首页（index.html）\n\n展示所有文档的文件夹结构。\n\n## 2. 编辑器页面（editor.html）\n\n支持 Markdown 编辑和实时预览。"
+  },
+  "diagrams": {
+    "产品结构图.png": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCI+PHRleHQ+5Lqn5ZOB57uT5p6E5Zu+PC90ZXh0Pjwvc3ZnPg==",
+    "产品流程图.png": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCI+PHRleHQ+5Lqn5ZOB5rWB56iL5Zu+PC90ZXh0Pjwvc3ZnPg=="
+  },
+  "prototypes": {
+    "index.html": "<!DOCTYPE html><html><body><h1>原型主入口</h1></body></html>"
+  }
+}

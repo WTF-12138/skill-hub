@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{projectName} - 产品产出物聚合</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #F9FAFB;
+            color: #111827;
+        }
+
+        /* 顶部标题栏 */
+        .header {
+            height: 60px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .header .meta {
+            font-size: 14px;
+            color: #6B7280;
+        }
+
+        /* 主容器 */
+        .container {
+            display: flex;
+            margin-top: 60px;
+            height: calc(100vh - 60px);
+        }
+
+        /* 左侧导航栏 */
+        .sidebar {
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid #E5E7EB;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .sidebar .project-card {
+            background: #F3F4F6;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .sidebar .project-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .sidebar .project-card p {
+            font-size: 12px;
+            color: #6B7280;
+            line-height: 1.5;
+        }
+
+        .sidebar .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .sidebar .nav-section h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6B7280;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .sidebar .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .sidebar .nav-item:hover {
+            background: #F3F4F6;
+        }
+
+        .sidebar .nav-item.active {
+            background: #EEF2FF;
+            color: #4F46E5;
+            font-weight: 500;
+        }
+
+        .sidebar .nav-item .icon {
+            margin-right: 8px;
+        }
+
+        /* 右侧内容区 */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            background: #FFFFFF;
+            padding: 24px;
+        }
+
+        /* Markdown 样式 */
+        .markdown-body {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .markdown-body h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .markdown-body h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        .markdown-body h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .markdown-body p {
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .markdown-body ul, .markdown-body ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        .markdown-body li {
+            margin-bottom: 8px;
+        }
+
+        .markdown-body code {
+            background: #F3F4F6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: "JetBrains Mono", "Fira Code", monospace;
+        }
+
+        .markdown-body pre {
+            background: #1F2937;
+            color: #F9FAFB;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        .markdown-body pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .markdown-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .markdown-body th, .markdown-body td {
+            border: 1px solid #E5E7EB;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .markdown-body th {
+            background: #F3F4F6;
+            font-weight: 600;
+        }
+
+        .markdown-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .markdown-body blockquote {
+            border-left: 4px solid #4F46E5;
+            padding-left: 16px;
+            color: #6B7280;
+            margin-bottom: 16px;
+        }
+
+        /* 状态标签 */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-badge.done {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        /* 加载提示 */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6B7280;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部标题栏 -->
+    <div class="header">
+        <h1>{projectName} {version}</h1>
+        <div class="meta">
+            {date}
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 左侧导航栏 -->
+        <div class="sidebar">
+            <!-- 项目信息卡片 -->
+            <div class="project-card">
+                <h3>{projectName}</h3>
+                <p>{description}</p>
+                <p style="margin-top: 8px;">
+                    <span class="status-badge done">✓ 已完成</span>
+                </p>
+            </div>
+
+            <!-- 产出物导航 -->
+            <div class="nav-section">
+                <h4>核心文档</h4>
+                <!-- 导航项由 JavaScript 动态生成 -->
+                <div id="nav-core"></div>
+            </div>
+
+            <div class="nav-section">
+                <h4>产品原型</h4>
+                <div id="nav-prototypes"></div>
+            </div>
+
+            <div class="nav-section">
+                <h4>产品图表</h4>
+                <div id="nav-diagrams"></div>
+            </div>
+
+            <div class="nav-section">
+                <h4>调研报告</h4>
+                <div id="nav-research"></div>
+            </div>
+        </div>
+
+        <!-- 右侧内容区 -->
+        <div class="content">
+            <div id="markdown-container" class="markdown-body">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marked.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        /* MARKDOWN_CONTENT_PLACEHOLDER */
+        // 这里将被替换为：
+        // const markdownContent = { "README.md": "...", "solution.md": "..." };
+
+        /* DIAGRAMS_CONTENT_PLACEHOLDER */
+        // 这里将被替换为：
+        // const diagrams = { "产品结构图.png": "data:image/png;base64,...", ... };
+
+        /* PROTOTYPES_CONTENT_PLACEHOLDER */
+        // 这里将被替换为：
+        // const prototypes = { "index.html": "...", "sitemap.html": "..." };
+
+        // 导航结构
+        const navSections = {
+            core: [
+                { key: "README.md", label: "📋 项目总览", icon: "📋" },
+                { key: "solution.md", label: "🎯 方案设计", icon: "🎯" },
+                { key: "prd/PRD-v1.0.md", label: "📄 PRD 文档", icon: "📄" }
+            ],
+            prototypes: [
+                { key: "prototypes/README.md", label: "📖 原型说明", icon: "📖" }
+            ],
+            diagrams: [],
+            research: []
+        };
+
+        // 动态生成导航
+        function generateNav() {
+            // 核心文档
+            const navCore = document.getElementById('nav-core');
+            navSections.core.forEach((item, index) => {
+                if (markdownContent[item.key]) {
+                    const navItem = document.createElement('a');
+                    navItem.className = 'nav-item' + (index === 0 ? ' active' : '');
+                    navItem.innerHTML = `<span class="icon">${item.icon}</span>${item.label.replace(/^.+ /, '')}`;
+                    navItem.onclick = () => loadMarkdown(item.key, navItem);
+                    navCore.appendChild(navItem);
+                }
+            });
+
+            // 原型
+            const navPrototypes = document.getElementById('nav-prototypes');
+            navSections.prototypes.forEach(item => {
+                if (markdownContent[item.key]) {
+                    const navItem = document.createElement('a');
+                    navItem.className = 'nav-item';
+                    navItem.innerHTML = `<span class="icon">${item.icon}</span>${item.label.replace(/^.+ /, '')}`;
+                    navItem.onclick = () => loadMarkdown(item.key, navItem);
+                    navPrototypes.appendChild(navItem);
+                }
+            });
+
+            // 图表
+            const navDiagrams = document.getElementById('nav-diagrams');
+            if (typeof diagrams !== 'undefined') {
+                Object.keys(diagrams).forEach(key => {
+                    const navItem = document.createElement('a');
+                    navItem.className = 'nav-item';
+                    navItem.innerHTML = `<span class="icon">📊</span>${key.replace('.png', '')}`;
+                    navItem.onclick = () => loadDiagram(key, navItem);
+                    navDiagrams.appendChild(navItem);
+                });
+            }
+        }
+
+        // 加载 Markdown
+        function loadMarkdown(key, navItem) {
+            // 移除所有 active 状态
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            navItem.classList.add('active');
+
+            // 渲染 Markdown
+            const container = document.getElementById('markdown-container');
+            const html = marked.parse(markdownContent[key] || '# 内容缺失\n\n该文档尚未生成。');
+            container.innerHTML = html;
+
+            // 滚动到顶部
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        // 加载图表
+        function loadDiagram(key, navItem) {
+            // 移除所有 active 状态
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            navItem.classList.add('active');
+
+            // 显示图表
+            const container = document.getElementById('markdown-container');
+            container.innerHTML = `
+                <h1>${key.replace('.png', '')}</h1>
+                <img src="${diagrams[key]}" alt="${key}" />
+            `;
+
+            // 滚动到顶部
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        // 初始化
+        if (typeof markdownContent !== 'undefined') {
+            generateNav();
+            // 默认加载第一个文档
+            if (markdownContent["README.md"]) {
+                loadMarkdown("README.md", document.querySelector('.nav-item'));
+            }
+        } else {
+            document.getElementById('markdown-container').innerHTML = '<div class="loading">⚠️ 数据加载失败</div>';
+        }
+    </script>
+</body>
+</html>

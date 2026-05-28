@@ -1,0 +1,21 @@
+# 备份目录，体积大不入版本控制
+archive/
+
+# 本地密钥
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+
+# 项目实际产出（可选：如想跟踪改为不忽略）
+# projects/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# Python / Node 副产品
+__pycache__/
+*.pyc
+node_modules/
+.venv/

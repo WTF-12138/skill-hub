@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ project_name }} - 产品需求文档</title>
+  <link rel="stylesheet" href="themes/{{ theme }}.css">
+</head>
+<body>
+  <!-- 汉堡菜单按钮（移动端）-->
+  <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="切换菜单">
+    ☰
+  </button>
+  
+  <!-- 移动端遮罩层 -->
+  <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+  
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">📊</div>
+      <h1>{{ project_name }}</h1>
+      <p>产品需求文档</p>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <!-- 总览 -->
+      <div class="nav-group">
+        <div class="nav-group-title">总览</div>
+        <button class="nav-item active" onclick="showPage('p-dashboard')">
+          <span class="nav-item-icon">📊</span>
+          <span>Dashboard</span>
+        </button>
+      </div>
+      
+      <!-- 分析 -->
+      <div class="nav-group">
+        <div class="nav-group-title">分析</div>
+        <button class="nav-item" onclick="showPage('p-requirements')">
+          <span class="nav-item-icon">👥</span>
+          <span>需求分析</span>
+        </button>
+        <button class="nav-item" onclick="showPage('p-solution')">
+          <span class="nav-item-icon">💡</span>
+          <span>方案设计</span>
+        </button>
+      </div>
+      
+      <!-- 文档 -->
+      <div class="nav-group">
+        <div class="nav-group-title">文档</div>
+        <button class="nav-item" onclick="showPage('p-prd')">
+          <span class="nav-item-icon">📄</span>
+          <span>PRD 文档</span>
+        </button>
+        <button class="nav-item" onclick="showPage('p-prototypes')">
+          <span class="nav-item-icon">🎨</span>
+          <span>原型展示</span>
+        </button>
+        <button class="nav-item" onclick="showPage('p-diagrams')">
+          <span class="nav-item-icon">📈</span>
+          <span>图表库</span>
+        </button>
+      </div>
+      
+      <!-- 交接 -->
+      <div class="nav-group">
+        <div class="nav-group-title">交接</div>
+        <button class="nav-item" onclick="showPage('p-handoff')">
+          <span class="nav-item-icon">✅</span>
+          <span>交接清单</span>
+        </button>
+      </div>
+    </nav>
+    
+    <div class="sidebar-footer">
+      生成时间：{{ generation_time }}<br>
+      版本：v{{ version }}
+    </div>
+  </aside>
+  
+  <!-- 主内容区 -->
+  <main class="main-content">
+    {{ content | safe }}
+  </main>
+  
+  <script>
+    // 移动端菜单控制
+    function toggleMobileMenu() {
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.querySelector('.mobile-overlay');
+      
+      sidebar.classList.toggle('mobile-open');
+      overlay.classList.toggle('active');
+    }
+    
+    function closeMobileMenu() {
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.querySelector('.mobile-overlay');
+      
+      sidebar.classList.remove('mobile-open');
+      overlay.classList.remove('active');
+    }
+    
+    // 页面切换
+    function showPage(pageId) {
+      // 隐藏所有页面
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      
+      // 显示目标页面
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      
+      // 更新导航激活态
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      event.target.closest('.nav-item').classList.add('active');
+      
+      // 滚动到顶部（立即定位，不要平滑滚动）
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      // 同时滚动主内容区
+      const mainContent = document.querySelector('.main-content');
+      if (mainContent) {
+        mainContent.scrollTop = 0;
+      }
+      
+      // 移动端自动关闭菜单
+      if (window.innerWidth <= 768) {
+        closeMobileMenu();
+      }
+    }
+    
+    // PRD 折叠展开
+    function toggleSection(element) {
+      const section = element.parentElement;
+      const content = section.querySelector('.section-content');
+      const icon = section.querySelector('.collapse-icon');
+      const isCollapsed = section.getAttribute('data-collapsed') === 'true';
+      
+      if (isCollapsed) {
+        content.style.display = 'block';
+        icon.textContent = '▼';
+        section.setAttribute('data-collapsed', 'false');
+      } else {
+        content.style.display = 'none';
+        icon.textContent = '▶';
+        section.setAttribute('data-collapsed', 'true');
+      }
+    }
+    
+    function expandAll() {
+      document.querySelectorAll('.prd-section').forEach(section => {
+        const content = section.querySelector('.section-content');
+        const icon = section.querySelector('.collapse-icon');
+        content.style.display = 'block';
+        icon.textContent = '▼';
+        section.setAttribute('data-collapsed', 'false');
+      });
+    }
+    
+    function collapseAll() {
+      document.querySelectorAll('.prd-section').forEach(section => {
+        const content = section.querySelector('.section-content');
+        const icon = section.querySelector('.collapse-icon');
+        content.style.display = 'none';
+        icon.textContent = '▶';
+        section.setAttribute('data-collapsed', 'true');
+      });
+    }
+    
+    // Lightbox
+    function openLightbox(src, title) {
+      const lightbox = document.getElementById('lightbox') || document.getElementById('diagram-lightbox');
+      if (lightbox) {
+        lightbox.style.display = 'flex';
+        const img = lightbox.querySelector('img');
+        if (img) img.src = src;
+        const titleEl = lightbox.querySelector('.lightbox-title');
+        if (titleEl && title) titleEl.textContent = title;
+      }
+    }
+    
+    function closeLightbox() {
+      const lightboxes = document.querySelectorAll('.lightbox');
+      lightboxes.forEach(lb => lb.style.display = 'none');
+    }
+    
+    // ESC键关闭Lightbox
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+    
+    // 原型切换
+    function switchPrototype(pageId, button) {
+      const iframe = document.getElementById('prototype-frame');
+      if (iframe) {
+        iframe.src = `prototypes/${pageId}.html`;
+      }
+      
+      document.querySelectorAll('.nav-page-btn').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+    }
+    
+    // 本地存储功能（交接清单进度）
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化所有 checkbox
+      document.querySelectorAll('.checklist input[type="checkbox"]').forEach(checkbox => {
+        // 加载已保存的状态
+        const saved = localStorage.getItem(`checklist_${checkbox.id}`);
+        if (saved === 'true') {
+          checkbox.checked = true;
+        }
+        
+        // 监听变化并保存
+        checkbox.addEventListener('change', function() {
+          localStorage.setItem(`checklist_${this.id}`, this.checked);
+          updateProgress(this.closest('.handoff-card'));
+        });
+      });
+      
+      // 更新初始进度
+      document.querySelectorAll('.handoff-card').forEach(card => {
+        updateProgress(card);
+      });
+    });
+    
+    // 更新进度
+    function updateProgress(card) {
+      const checkboxes = card.querySelectorAll('input[type="checkbox"]');
+      const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const total = checkboxes.length;
+      const percentage = Math.round((checked / total) * 100);
+      
+      // 更新进度显示（如果有）
+      let progressBar = card.querySelector('.progress-bar');
+      if (!progressBar) {
+        // 创建进度条
+        const progressContainer = document.createElement('div');
+        progressContainer.className = 'progress-container';
+        progressContainer.innerHTML = `
+          <div class="progress-bar" style="width: ${percentage}%"></div>
+          <div class="progress-text">${checked}/${total} 已完成</div>
+        `;
+        card.querySelector('.handoff-title').after(progressContainer);
+      } else {
+        progressBar.style.width = `${percentage}%`;
+        card.querySelector('.progress-text').textContent = `${checked}/${total} 已完成`;
+      }
+      
+      // 全部完成时显示祝贺
+      if (percentage === 100 && checked > 0) {
+        showCongratulations(card);
+      }
+    }
+    
+    // 显示祝贺
+    function showCongratulations(card) {
+      if (card.dataset.congratulated === 'true') return;
+      card.dataset.congratulated = 'true';
+      
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = '🎉 恭喜完成！';
+      document.body.appendChild(toast);
+      
+      setTimeout(() => toast.remove(), 3000);
+    }
+    
+    // 清除进度
+    function clearProgress() {
+      if (!confirm('确定要清除所有勾选记录吗？')) return;
+      
+      // 清除所有 localStorage
+      Object.keys(localStorage).forEach(key => {
+        if (key.startsWith('checklist_')) {
+          localStorage.removeItem(key);
+        }
+      });
+      
+      // 重置所有 checkbox
+      document.querySelectorAll('.checklist input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+      
+      // 更新进度
+      document.querySelectorAll('.handoff-card').forEach(card => {
+        updateProgress(card);
+        card.dataset.congratulated = 'false';
+      });
+    }
+  </script>
+</body>
+</html>
