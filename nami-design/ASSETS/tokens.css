@@ -1,0 +1,294 @@
+/* =============================================================================
+   nami-design tokens
+   ---------------------------------------------------------------------------
+   面向「纳米P视频 / Nami.Ai」产品的设计 token。
+
+   抽取来源（按优先级）：
+   - 主源 PRIMARY ：Figma 设计稿 PCs0RFvlOs2IgHJfitEpLf 纳米P视频-Web
+   - 兜底 FALLBACK：Figma 组件库 YewvG9JcUwveRNfEoGwdr6 纳米P视频规范组件
+   - 推导 DERIVED ：HSL 推导色阶（基于 #64ff48）
+
+   每条 token 都标了来源。无来源标注的 = 空心 placeholder（待补）。
+
+   只支持 **深色模式**（产品默认且唯一形态）。
+   命名空间 --nami-*，与 TDesign 的 --td-* 物理隔离。
+   ============================================================================= */
+
+:root,
+[data-theme="nami"],
+.nami {
+  /* ===========================================================================
+     1. 品牌色 BRAND
+     =========================================================================== */
+
+  /* ⭐ 品牌一等公民：双色渐变（用于主 CTA / logo / 强调态）
+     primary: design file PCs0RFvlOs2IgHJfitEpLf node 1896:16077 (做同款 CTA) */
+  --nami-brand-gradient: linear-gradient(180deg, #64ff48 0%, #c8fc39 100%);
+  --nami-brand-gradient-from: #64ff48;
+  --nami-brand-gradient-to: #c8fc39;
+
+  /* 品牌色 10 阶（基于 #64ff48 HSL 推导，用于 hover/disabled/selected/light-bg 等单色场景）
+     derived: HSL from #64ff48 (h=111° s=100% l=64%) */
+  --nami-brand-1:  #EEF7ED;  /* 极浅背景（用于浅色页面，深色模式下不直接用）*/
+  --nami-brand-2:  #DAF4D6;  /* selected light bg */
+  --nami-brand-3:  #AFF4A3;  /* focus ring */
+  --nami-brand-4:  #80FB69;  /* hover */
+  --nami-brand-5:  #63FF47;  /* normal ⭐ 单色品牌主色 */
+  --nami-brand-6:  #3CFF19;  /* click / active */
+  --nami-brand-7:  #23E500;  /* deep state */
+  --nami-brand-8:  #1B9F04;  /* disabled-on-dark */
+  --nami-brand-9:  #176708;  /* extra deep */
+  --nami-brand-10: #0E3507;  /* darkest */
+
+  /* 品牌色语义别名（Web 端通用） */
+  --nami-brand-color:           var(--nami-brand-5);
+  --nami-brand-color-hover:     var(--nami-brand-4);
+  --nami-brand-color-focus:     var(--nami-brand-3);
+  --nami-brand-color-active:    var(--nami-brand-6);
+  --nami-brand-color-disabled:  var(--nami-brand-8);
+  --nami-brand-color-light:     rgba(100, 255, 72, 0.10); /* 半透明浅绿背景 */
+  --nami-brand-color-light-hover: rgba(100, 255, 72, 0.16);
+
+  /* ===========================================================================
+     2. 文字色 TEXT
+     primary: design file 多页一致（13:1398 / 49:10198 / 1896:16003 等）
+     =========================================================================== */
+  --nami-text-primary:    rgba(255, 255, 255, 0.90);  /* 一级文字（标题、正文） primary: PCs0RFvlOs2IgHJfitEpLf 文字&图标/一级 */
+  --nami-text-secondary:  rgba(255, 255, 255, 0.50);  /* 二级文字（说明、未选中导航） primary: 文字/二级 */
+  --nami-text-tertiary:   rgba(255, 255, 255, 0.50);  /* 三级文字（同二级，区别在用法） primary: 文字色/三级文字-50% */
+  --nami-text-disabled:   rgba(255, 255, 255, 0.20);  /* 禁用文字 primary: 文字&图标/禁用 */
+  --nami-text-anti:       #000000;                    /* 反色（深底白字反过来用）primary: 文字/反色 */
+  --nami-text-anti-90:    rgba(0, 0, 0, 0.90);        /* 反色 90%（CTA 按钮文字） primary: 文字&图标/反色 */
+  --nami-text-link:       var(--nami-brand-5);        /* 链接（用品牌绿） derived */
+  --nami-text-brand:      var(--nami-brand-5);        /* 品牌色文字 derived */
+
+  /* ===========================================================================
+     3. 背景色 BACKGROUND（3 级 elevation）
+     primary: PCs0RFvlOs2IgHJfitEpLf 多页一致
+     =========================================================================== */
+  --nami-bg-page:        #141414;  /* 页面大背景 primary: 背景/大背景 */
+  --nami-bg-container:   #1c1e20;  /* 容器（卡片、弹窗外层）primary: 背景/白色 (在暗色下被反向命名) */
+  --nami-bg-elevated:    #27292b;  /* 浮起层（dropdown、tooltip、模态外的浮起）primary: 背景/层级03 */
+
+  /* 视频脚本页观察到的另一组深色 elevation（参考保留，命名 alt）
+     primary: PCs0RFvlOs2IgHJfitEpLf node 82:9591 */
+  --nami-bg-alt-1: #0f1113;  /* 最深 */
+  --nami-bg-alt-2: #131517;  /* 中 */
+  --nami-bg-alt-3: #151515;  /* 浅 */
+
+  /* ===========================================================================
+     4. 填充色 FILL（半透明覆盖层，用于卡片悬停/选中、二级容器）
+     primary: PCs0RFvlOs2IgHJfitEpLf 文字&图标/填充组
+     =========================================================================== */
+  --nami-fill-1:  rgba(255, 255, 255, 0.04);  /* 4% 极浅填充（缩略图占位、分割条）primary: 填充/中性色-4% */
+  --nami-fill-2:  rgba(255, 255, 255, 0.06);  /* 6% 浅填充（顶栏按钮底）primary: 填充/中性色-6% */
+  --nami-fill-3:  rgba(255, 255, 255, 0.08);  /* 8% 中等填充 primary: 填充/白-8% */
+  --nami-fill-hover: rgba(255, 255, 255, 0.10);  /* hover 态填充 derived */
+  --nami-fill-active: rgba(255, 255, 255, 0.16); /* active 态填充 derived */
+
+  /* ===========================================================================
+     5. 描边/分割线 BORDER
+     primary: PCs0RFvlOs2IgHJfitEpLf
+     =========================================================================== */
+  --nami-border-1:       rgba(255, 255, 255, 0.80);  /* 一级边框（高对比强调）primary: 描边/一级 */
+  --nami-border-2:       rgba(255, 255, 255, 0.20);  /* 二级边框 derived */
+  --nami-border-3:       rgba(255, 255, 255, 0.10);  /* 三级边框（默认）primary: 描边/三级 / 描边/分割线 10% */
+  --nami-divider:        rgba(255, 255, 255, 0.06);  /* 分割线（更细）primary: 描边/分割线 6% */
+  --nami-divider-strong: rgba(255, 255, 255, 0.10);  /* 强分割 = border-3 */
+
+  /* ===========================================================================
+     6. 语意色 SEMANTIC（成功 / 警告 / 危险 / 信息）
+     fallback: component library YewvG9JcUwveRNfEoGwdr6 (设计稿主流场景未广泛使用)
+     =========================================================================== */
+  --nami-success:       #52B818;  /* fallback: 组件库 Success/normal */
+  --nami-success-line:  #75C936;  /* fallback: Success/line */
+  --nami-success-bg:    rgba(82, 184, 24, 0.12);  /* derived: 暗色模式半透明背景 */
+
+  --nami-warning:       #FEA119;  /* fallback: Warning/normal */
+  --nami-warning-line:  #FFB409;  /* fallback: Warning/line */
+  --nami-warning-bg:    rgba(254, 161, 25, 0.12); /* derived */
+
+  --nami-danger:        #F84E44;  /* fallback: Danger/normal */
+  --nami-danger-line:   #FE5A52;  /* fallback: Danger/line */
+  --nami-danger-bg:     rgba(248, 78, 68, 0.12);  /* derived */
+
+  --nami-info:          #3873fa;  /* primary: 设计稿 13:1398 品牌色/默认（非主品牌，作信息提示用） */
+  --nami-info-bg:       rgba(56, 115, 250, 0.12);
+
+  /* ===========================================================================
+     7. 字号 TYPOGRAPHY
+     primary: PCs0RFvlOs2IgHJfitEpLf 全局
+     =========================================================================== */
+  --nami-font-family:        "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --nami-font-family-medium: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  /* 字号 + 行高（设计稿实际只用了 12/14/16/18 四档，无 24/32 等大标题档位） */
+  --nami-font-size-12:  12px;  /* primary: 常规/12px */
+  --nami-font-size-14:  14px;  /* primary: 常规/14px ⭐ 默认正文 */
+  --nami-font-size-16:  16px;  /* primary: 加粗/16px */
+  --nami-font-size-18:  18px;  /* primary: 18px-加粗 */
+  --nami-font-size-20:  20px;  /* fallback: TDesign default 大标题 */
+  --nami-font-size-24:  24px;  /* fallback: TDesign default headline */
+
+  --nami-line-height-12:  18px; /* primary */
+  --nami-line-height-14:  22px; /* primary */
+  --nami-line-height-16:  26px; /* primary */
+  --nami-line-height-18:  24px; /* primary */
+  --nami-line-height-20:  28px; /* fallback */
+  --nami-line-height-24:  32px; /* fallback */
+
+  /* 字重 — 设计稿用 400 / 500 两档 */
+  --nami-font-weight-regular: 400;
+  --nami-font-weight-medium:  500;
+
+  /* 简写字体（直接用在 font: 上）*/
+  --nami-font-12:        400 12px/18px var(--nami-font-family);
+  --nami-font-12-medium: 500 12px/18px var(--nami-font-family-medium);
+  --nami-font-14:        400 14px/22px var(--nami-font-family);          /* ⭐ 默认正文 */
+  --nami-font-14-medium: 500 14px/22px var(--nami-font-family-medium);
+  --nami-font-16-medium: 500 16px/26px var(--nami-font-family-medium);
+  --nami-font-18-medium: 500 18px/24px var(--nami-font-family-medium);
+
+  /* ===========================================================================
+     8. 间距 SPACING（基于 4pt 网格，含半步 10px）
+     primary: PCs0RFvlOs2IgHJfitEpLf gap/padding 实际值统计
+     =========================================================================== */
+  --nami-space-1:   4px;   /* primary: 数值/间距/spacing-1 / item spacing/xxs */
+  --nami-space-2:   8px;   /* primary: 数值/间距/spacing-2 */
+  --nami-space-3:   12px;  /* primary: gap-[12px] padding 12px 高频 */
+  --nami-space-4:   16px;  /* primary: gap-[16px] section gap */
+  --nami-space-5:   24px;  /* primary: padding-[24px] 卡片内边距 */
+  --nami-space-6:   32px;  /* fallback: 8pt 标准 */
+  --nami-space-7:   48px;  /* primary: gap-[48px] logo↔nav */
+  --nami-space-8:   56px;  /* fallback: 大区块 */
+
+  /* 半步（设计稿里出现的非 4 整除值） */
+  --nami-space-half-2: 2px;   /* primary: gap-[2px] icon 极紧凑 */
+  --nami-space-half-3: 6px;   /* primary: gap-[6px] py-[6px] */
+  --nami-space-half-5: 10px;  /* primary: gap-[10px] py-[10px] */
+  --nami-space-9:      36px;  /* primary: gap-[36px] nav 项间距 */
+
+  /* ===========================================================================
+     9. 圆角 RADIUS
+     primary: PCs0RFvlOs2IgHJfitEpLf 全局统计
+     =========================================================================== */
+  --nami-radius-2:    2px;     /* primary: rounded-[2px] 极小 chip 分隔 */
+  --nami-radius-4:    4px;     /* primary: rounded-[4px] 输入框、小按钮 */
+  --nami-radius-6:    6px;     /* primary: rounded-[6px] 关闭按钮 */
+  --nami-radius-8:    8px;     /* primary: rounded-[8px] / 数值/圆角/l 默认卡片、缩略图 */
+  --nami-radius-10:   10px;    /* primary: rounded-[10px] */
+  --nami-radius-12:   12px;    /* primary: rounded-[12px] ⭐ 顶栏按钮、主 CTA */
+  --nami-radius-pill: 100px;   /* primary: rounded-[100px] 胶囊（标签）*/
+  --nami-radius-circle: 50%;   /* primary: rounded-[296px] / size-[36px] 圆形按钮 */
+
+  /* 语意化别名 */
+  --nami-radius-default: var(--nami-radius-4);  /* 默认（基础控件） */
+  --nami-radius-card:    var(--nami-radius-8);  /* 卡片 */
+  --nami-radius-button:  var(--nami-radius-12); /* 按钮（产品偏圆润）*/
+  --nami-radius-modal:   var(--nami-radius-8);  /* fallback: 组件库 弹窗 8px */
+
+  /* ===========================================================================
+     10. 控件高度 COMP-SIZE
+     primary: PCs0RFvlOs2IgHJfitEpLf 实际 h-[*] 统计
+     =========================================================================== */
+  --nami-comp-xs:  24px;  /* fallback: TDesign small */
+  --nami-comp-s:   28px;  /* primary: h-[28px] tag/小按钮 */
+  --nami-comp-m:   32px;  /* fallback: TDesign medium 默认 */
+  --nami-comp-l:   40px;  /* primary: h-[40px] ⭐ 顶栏按钮、默认 */
+  --nami-comp-xl:  42px;  /* primary: h-[42px] */
+  --nami-comp-xxl: 48px;  /* primary: h-[48px] 主 CTA 按钮 */
+  --nami-comp-xxxl: 56px; /* primary: h-[56px] */
+  --nami-comp-nav: 68px;  /* primary: h-[68px] 顶栏高度 */
+
+  /* ===========================================================================
+     11. 阴影 SHADOW
+     fallback: component library YewvG9JcUwveRNfEoGwdr6 (设计稿暗色模式阴影信号弱)
+     =========================================================================== */
+  --nami-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.30);                          /* fallback: 一级 卡片磁贴 */
+  --nami-shadow-2: 0 4px 7px rgba(0, 0, 0, 0.36), 0 0 12px rgba(0,0,0,0.20); /* fallback: 二级 浮起 */
+  --nami-shadow-3: 0 7px 11px rgba(0, 0, 0, 0.40), 0 0 25px rgba(0,0,0,0.30); /* fallback: 三级 下拉/气泡 */
+  --nami-shadow-4: 0 10px 15px rgba(0, 0, 0, 0.50), 0 0 45px rgba(0,0,0,0.40); /* fallback: 四级 弹窗/通知 */
+
+  /* ===========================================================================
+     12. 动效 MOTION
+     fallback: TDesign default（设计稿无动效定义，沿用通用值）
+     =========================================================================== */
+  --nami-anim-duration-fast:     0.16s;  /* fallback */
+  --nami-anim-duration-base:     0.20s;  /* fallback */
+  --nami-anim-duration-moderate: 0.24s;  /* fallback */
+  --nami-anim-duration-slow:     0.28s;  /* fallback */
+  --nami-anim-easing:            cubic-bezier(0.38, 0, 0.24, 1);  /* fallback */
+  --nami-anim-easing-out:        cubic-bezier(0, 0, 0.15, 1);
+  --nami-anim-easing-in:         cubic-bezier(0.82, 0, 1, 0.9);
+
+  /* ===========================================================================
+     13. 遮罩 MASK / 滚动条 SCROLLBAR
+     fallback: TDesign default 暗色变体
+     =========================================================================== */
+  --nami-mask-active:   rgba(0, 0, 0, 0.60);
+  --nami-mask-disabled: rgba(0, 0, 0, 0.40);
+  --nami-scrollbar:        rgba(255, 255, 255, 0.10);
+  --nami-scrollbar-hover:  rgba(255, 255, 255, 0.30);
+}
+
+/* =============================================================================
+   组件级别 token（高频 5 类组件）
+   ============================================================================= */
+
+:root {
+  /* ---- Button ---- */
+  --nami-btn-primary-bg:        var(--nami-brand-gradient);  /* ⭐ 主 CTA = 渐变 */
+  --nami-btn-primary-text:      var(--nami-text-anti);
+  --nami-btn-primary-radius:    var(--nami-radius-button);   /* 12px */
+  --nami-btn-primary-h:         var(--nami-comp-xxl);        /* 48 */
+
+  --nami-btn-default-bg:        var(--nami-fill-2);          /* 6% 白半透明 */
+  --nami-btn-default-text:      var(--nami-text-primary);
+  --nami-btn-default-border:    var(--nami-border-3);        /* 10% */
+  --nami-btn-default-radius:    var(--nami-radius-button);
+  --nami-btn-default-h:         var(--nami-comp-l);          /* 40 */
+  --nami-btn-default-h-hover:   var(--nami-fill-hover);
+
+  --nami-btn-text-color:        var(--nami-text-primary);
+  --nami-btn-text-color-hover:  var(--nami-brand-color);
+
+  /* ---- Input ---- */
+  --nami-input-bg:           var(--nami-fill-1);             /* 4% */
+  --nami-input-border:       var(--nami-border-3);
+  --nami-input-border-hover: var(--nami-border-2);
+  --nami-input-border-focus: var(--nami-brand-color);
+  --nami-input-radius:       var(--nami-radius-8);
+  --nami-input-h:            var(--nami-comp-l);
+  --nami-input-padding-x:    var(--nami-space-3);
+
+  /* ---- Card ---- */
+  --nami-card-bg:        var(--nami-bg-container);
+  --nami-card-border:    var(--nami-border-3);
+  --nami-card-radius:    var(--nami-radius-card);            /* 8 */
+  --nami-card-padding:   var(--nami-space-5);                /* 24 */
+  --nami-card-shadow:    var(--nami-shadow-1);
+
+  /* ---- Modal ---- */
+  --nami-modal-bg:       var(--nami-bg-container);
+  --nami-modal-radius:   var(--nami-radius-modal);           /* 8 */
+  --nami-modal-padding:  var(--nami-space-5);
+  --nami-modal-shadow:   var(--nami-shadow-4);
+  --nami-modal-mask:     var(--nami-mask-active);
+
+  /* ---- Tag/Chip ---- */
+  --nami-tag-bg:         var(--nami-fill-2);
+  --nami-tag-border:     var(--nami-border-3);
+  --nami-tag-radius:     var(--nami-radius-pill);            /* 100 胶囊 */
+  --nami-tag-h:          var(--nami-comp-s);                 /* 28 */
+  --nami-tag-padding-x:  var(--nami-space-3);
+
+  /* ---- Top Nav ---- */
+  --nami-nav-h:                var(--nami-comp-nav);         /* 68 */
+  --nami-nav-bg:               var(--nami-bg-page);
+  --nami-nav-border-bottom:    var(--nami-divider);          /* 6% */
+  --nami-nav-padding-l:        20px;                         /* primary: pl-[20px] */
+  --nami-nav-padding-r:        var(--nami-space-4);          /* 16 */
+  --nami-nav-item-gap:         var(--nami-space-9);          /* 36 */
+  --nami-nav-section-gap:      var(--nami-space-7);          /* 48 */
+  --nami-nav-blur:             blur(12px);                   /* primary: backdrop-blur-[12px] */
+}

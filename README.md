@@ -1,0 +1,75 @@
+# skill-hub
+
+> nami-pvideo 的 Claude Code Skills 集合
+
+本仓库收纳团队自研的 Claude Code Skills，供成员一键克隆到本地 `~/.claude/skills/` 使用。
+
+---
+
+## 已收录 Skills
+
+| Skill | 说明 | 触发词示例 |
+|---|---|---|
+| [nami-design](./nami-design/) | 「纳米P视频 / Nami.Ai / AIVibe」UI 设计规范（L3 完整态），以 `--nami-*` 命名空间隔离 TDesign | 纳米P、Nami.Ai、AIVibe、AI 视频、渐变品牌色、`--nami-*` |
+
+> 后续可继续添加 `tdesign-mobile-ui/`、`tdesign-web-ui/` 等 skill 到根目录。
+
+---
+
+## 安装单个 Skill
+
+以 `nami-design` 为例（其他 skill 同理，把路径段换掉即可）：
+
+**方式 1：sparse-checkout（只拉单个 skill，推荐）**
+
+```bash
+cd ~/.claude/skills
+git clone --filter=blob:none --no-checkout \
+  git@github.com:nami-pvideo/skill-hub.git _skill-hub-tmp
+cd _skill-hub-tmp
+git sparse-checkout init --cone
+git sparse-checkout set nami-design
+git checkout main
+mv nami-design ../nami-design
+cd .. && rm -rf _skill-hub-tmp
+```
+
+**方式 2：克隆整个 hub，软链需要的 skill**
+
+```bash
+git clone git@github.com:nami-pvideo/skill-hub.git ~/repos/skill-hub
+ln -s ~/repos/skill-hub/nami-design ~/.claude/skills/nami-design
+```
+
+**方式 3：直接下载（不需要 git 历史）**
+
+```bash
+cd ~/.claude/skills
+curl -L https://github.com/nami-pvideo/skill-hub/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components=1 skill-hub-main/nami-design
+```
+
+安装完成后重启 Claude Code，输入 `/` 应能看到对应 skill。
+
+---
+
+## 贡献新 Skill
+
+1. 在根目录新建 `<skill-name>/` 目录
+2. 必须包含 `SKILL.md`（带 frontmatter：`name` + `description`）
+3. 推荐结构：
+   ```
+   <skill-name>/
+   ├── SKILL.md          # 主路由 / 入口
+   ├── ASSETS/           # token、checklist、骨架等真源
+   ├── REFERENCES/       # 子规范、组件、易错点
+   └── META/             # CHANGELOG、GLOSSARY、INSTALL
+   ```
+4. 在本 README 「已收录 Skills」表格里加一行
+5. 提 PR 或直接 push 到 main
+
+---
+
+## License
+
+MIT
