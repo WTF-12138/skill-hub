@@ -13,6 +13,7 @@
 | [nami-design](./nami-design/) | 「纳米P视频 / Nami.Ai / AIVibe」UI 设计规范（L3 完整态），以 `--nami-*` 命名空间隔离 TDesign | 纳米P、Nami.Ai、AIVibe、AI 视频、渐变品牌色、`--nami-*` |
 | [pm-limo](./pm-limo/) | 执行型 PM 智能体（完整项目）。36 个 skills + 6 个 agents + 7 个 commands，覆盖竞品调研、需求分析、PRD、原型、增长运营 | 调研、PRD、原型、竞品、需求、方案 |
 | [pm-os](./pm-os/) | 竞品 & 战略分析工作台（9 合 1）。聚焦产品考古、竞品对比、公司深度、创始人画像、商业画布、趋势预测等战略分析场景，配套 6 个子智能体并行调度。与 pm-limo（偏执行）互补，pm-os 偏上游的竞品研究与战略判断 | 分析XX产品、竞品分析、XX公司、XX创始人、商业模式、趋势、写PRD、用户调研、定义指标 |
+| [namivideo-prd-writing](./namivideo-prd-writing/) | 「纳米P视频」PRD 撰写工作台。PRD 写作宪法 + 12 条 ADR + 全局异常/埋点规范 + PostToolUse 自动校验 hook（防 UI 描述混入、检测 spec 变更引用方） | 纳米P视频、PRD、写 PRD、产品需求文档、namivideo、写规范、ADR、纳米需求 |
 
 > 后续可继续添加 `tdesign-mobile-ui/`、`tdesign-web-ui/` 等 skill 到根目录。
 
