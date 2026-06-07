@@ -1,16 +1,28 @@
 # CHANGELOG
 
+## v2026.06.07 — 去除实际 PRD 内容
+
+**版本主题**：skill-hub 只保留 PRD 写作规范与校验工具，实际 PRD 内容回收到 `nami-pvideo/spec` 作为唯一真源。
+
+### 删除
+- `prd/features/` 下的具体功能 PRD
+- `prd/archived/` 下的历史 PRD 和参考样本
+
+### 调整
+- README / SKILL / CLAUDE 描述改为“规范包”，不再声明承载实际 PRD 内容
+- 写作规范中的当前操作指引改为面向实际 PRD 真源仓库
+
+---
+
 ## v2026.06.03 — 首次发布
 
 **版本主题**：从独立仓库 namivideo 迁移到 skill-hub，作为团队 PRD 撰写规范基线发布。
 
 ### 新增
 - PRD 写作宪法（prd/_prd-writing-guide.md）
-- 11 条 ADR 决策记录（decisions/adr/）
+- 12 条 ADR 决策记录（decisions/adr/）
 - 全局异常文案规范（prd/_global-exception-conventions.md）
 - 全局埋点规范（prd/_global-tracking-conventions.md）
-- 11 个功能线的 PRD（homepage / membership / video-gen / image-gen / audit-flow / ad-attribution / creation-tools / preview-deeplink / assets / homepage-v2 / video-gen-effects）
-- 历史版本 PRD 归档（prd/archived/）
 - PostToolUse hook：prd-ui-scan.sh（PRD 去 UI 化自动扫描）
 - PostToolUse hook：spec-change-refs.sh（规范变更影响检测）
 - SKILL.md / README.md / META 三件套

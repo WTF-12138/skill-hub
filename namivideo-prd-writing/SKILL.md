@@ -1,11 +1,12 @@
 ---
 name: namivideo-prd-writing
 description: |
-  「纳米P视频」PRD 撰写工作台。覆盖 Web 产品全功能线的需求文档撰写、
+  「纳米P视频」PRD 撰写规范包。覆盖 Web 产品 PRD 写作规则、
   全局规范维护、架构决策记录，以及 PostToolUse 自动校验。
+  本 skill 不承载实际功能 PRD 内容；实际 PRD 以 nami-pvideo/spec 为真源。
 
   覆盖场景：
-  - 撰写新功能 PRD（features/<feature>/<feature>.md）
+  - 在实际 PRD 真源仓库撰写新功能 PRD
   - 微改既有 PRD（不增章原则，ADR 0002/0009）
   - 制定/更新全局规范（异常文案、埋点字段）
   - 立 ADR 决策记录（decisions/adr/）
@@ -15,14 +16,14 @@ description: |
   - prd/_prd-writing-guide.md：PRD 写作宪法（角色 / 输入 / 输出 / 状态机 / 异常 / 验收）
   - prd/_global-exception-conventions.md：全局异常提示与反馈文案规范
   - prd/_global-tracking-conventions.md：全局数据埋点字段与命名规范
-  - decisions/adr/：11 条架构决策记录
+  - decisions/adr/：12 条架构决策记录
   - .claude/hooks/prd-ui-scan.sh：PRD 去 UI 化自动扫描
   - .claude/hooks/spec-change-refs.sh：规范变更影响检测
 
   工作流程：
   1. 读取 CLAUDE.md，确认产品名约定与红线
   2. 读取 prd/_prd-writing-guide.md，掌握输出结构与自检清单
-  3. 按场景撰写：新 feature / 微改 / 全局规范 / ADR
+  3. 按场景撰写：新 feature / 微改 / 全局规范 / ADR；实际 PRD 写入 spec 仓库
   4. 写完后在同一轮跑 prd-ui-scan.sh 校验（PostToolUse hook 兜底）
 
   触发：纳米P视频、PRD、写 PRD、产品需求文档、namivideo、
@@ -34,7 +35,7 @@ description: |
 
 # namivideo-prd-writing
 
-> 「纳米P视频」Web 产品的 PRD 撰写工作台
+> 「纳米P视频」Web 产品的 PRD 撰写规范包。实际 PRD 内容不随 skill 分发，以 `nami-pvideo/spec` 为真源。
 
 ## 目录总览
 
@@ -47,29 +48,19 @@ namivideo-prd-writing/
 │       ├── prd-ui-scan.sh                 # PRD 去 UI 化扫描（退出码 2 = 违规）
 │       └── spec-change-refs.sh            # 规范变更影响检测（软通知）
 ├── prd/
+│   ├── README.md                         # 本目录只承载规范，不承载实际 PRD
 │   ├── _prd-writing-guide.md              # PRD 写作宪法
 │   ├── _global-exception-conventions.md   # 全局异常文案规范
-│   ├── _global-tracking-conventions.md    # 全局埋点规范
-│   ├── features/                          # 按功能模块组织的 PRD
-│   │   ├── homepage/                      # 首页
-│   │   ├── membership/                    # 会员
-│   │   ├── video-gen/                     # 视频生成
-│   │   ├── video-gen-effects/             # 视频生成特效
-│   │   ├── image-gen/                     # 图片生成
-│   │   ├── audit-flow/                    # 审核流程
-│   │   ├── ad-attribution/                # 广告归因
-│   │   ├── creation-tools/                # 创作工具集
-│   │   └── ...
-│   └── archived/                          # 历史版本 PRD + 参考资料
+│   └── _global-tracking-conventions.md    # 全局埋点规范
 └── decisions/
-    └── adr/                               # 架构决策记录（11 条）
+    └── adr/                               # 架构决策记录（12 条）
 ```
 
 ## 工作模式
 
 ### 1. 新功能 PRD
 
-1. 在 `prd/features/<feature>/` 下创建 `<feature>.md`
+1. 在实际 PRD 真源仓库创建或修改对应 PRD；当前默认真源是 `nami-pvideo/spec`
 2. 遵循 `_prd-writing-guide.md` 的输出结构（TL;DR → 需求 → 状态机 → 异常 → 埋点 → 验收）
 3. 异常文案内联完整内容 + 来源锚点（不只引锚点）
 4. 埋点遵循 `_global-tracking-conventions.md` §5 的 6 列清单表
@@ -105,4 +96,4 @@ namivideo-prd-writing/
 ```
 
 - **type**：`feat` / `fix` / `refactor` / `docs` / `chore`
-- **scope**：`features/<feature>` / `global` / `adr` / `prototype`
+- **scope**：`features/<feature>` / `global` / `adr` / `prototype`（按实际 PRD 仓库约定调整）
