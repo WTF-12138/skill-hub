@@ -2,7 +2,8 @@
 
 > 基于 **服装上身**（`clothing_tryon`）与 **图片翻译**（`image_translate`）重构后的架构整理。  
 > 目标：后续新增工具时，**每个 tool_type 独立 domain + 独立 Panel**，公共能力下沉 `common/`，UI 骨架复用。  
-> **流程**：§5 与用户确认需求 → §6 接入实现 → §11 自检 → §15 Review（含 §15.7–§15.9）。
+> **流程**：§5 与用户确认需求 → §6 接入实现 → §11 自检 → §15 Review（含 §15.7–§15.9）。  
+> 主路由见 `../SKILL.md`；确认话术见 `../ASSETS/requirements-template.md`；自检 / Review 见 `../ASSETS/self-check.md`、`../ASSETS/review-checklist.md`。
 
 ---
 
@@ -193,7 +194,7 @@ src/features/creation-tools/
    - Figma 链接（请定位到编辑区左侧面板 Frame）
    - 示例：https://www.figma.com/design/{fileKey}/{fileName}?node-id=xxx
 
-确认无误后我将按 TOOL_TYPE_INTEGRATION_GUIDE 开始接入。
+确认无误后我将按 namivideo-creation-tools skill 开始接入。
 ```
 
 ### 5.3 工具 key 与名称 — 对齐规则
@@ -525,6 +526,8 @@ const footerCost = estimateCreationToolCost(
 
 ## 11. 新增工具自检表
 
+> 速查版见 `../ASSETS/self-check.md`。
+
 ### Domain / 类型
 
 - [ ] `CREATION_TOOL_TYPES` 已注册
@@ -641,7 +644,8 @@ const YourToolEditorPanel = observer(({ tool }) => {
 ## 15. 开发完成 Review 清单
 
 > **适用时机**：功能自测通过后、提 PR 前，由开发者或 Reviewer 逐项核对。  
-> **目标**：确认新增代码收敛在 `creation-tools` 模块内、符合本文档约束，且对共享 Store / 类型的改动不会误伤其他业务。
+> **目标**：确认新增代码收敛在 `creation-tools` 模块内、符合本文档约束，且对共享 Store / 类型的改动不会误伤其他业务。  
+> 速查版见 `../ASSETS/review-checklist.md`。
 
 ### 15.1 Review 流程
 
