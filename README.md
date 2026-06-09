@@ -15,6 +15,7 @@
 | [pm-os](./pm-os/) | 竞品 & 战略分析工作台（9 合 1）。聚焦产品考古、竞品对比、公司深度、创始人画像、商业画布、趋势预测等战略分析场景，配套 6 个子智能体并行调度。与 pm-limo（偏执行）互补，pm-os 偏上游的竞品研究与战略判断 | 分析XX产品、竞品分析、XX公司、XX创始人、商业模式、趋势、写PRD、用户调研、定义指标 |
 | [namivideo-prd-writing](./namivideo-prd-writing/) | 「纳米P视频」PRD 撰写规范包。仅保留 PRD 写作宪法、ADR、全局异常/埋点规范和 PostToolUse 自动校验 hook；实际 PRD 内容以 `nami-pvideo/spec` 为真源 | 纳米P视频、PRD、写 PRD、产品需求文档、namivideo、写规范、ADR、纳米需求 |
 | [namivideo-creation-tools](./dev/) | 「纳米P视频」创作工具 `tool_type` 通用接入指南。覆盖需求确认、domain/UI 分层、云控契约、自检与 Review 清单；基于服装上身与图片翻译架构整理 | 创作工具、tool_type、工具接入、creation-tools、ToolEditorPanel、云控接入 |
+| [ai-tool-playbook](./ai-tool-playbook/) | 在 nami-video-web 项目新增"AI 创作工具"的全流程方法论。覆盖需求沟通→方案确认→前端开发→Prompt 设计→测试 debug→迭代优化 6 个阶段，配套 5 份产出文档模板与 7 条铁律。与 `namivideo-creation-tools` 配合使用 | AI 工具、新工具、playbook、智能封面、图片编辑、一键广告片、图片翻译、新功能、加一个工具 |
 
 > 后续可继续添加 `tdesign-mobile-ui/`、`tdesign-web-ui/` 等 skill 到根目录。
 
