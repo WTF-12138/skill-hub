@@ -1,12 +1,11 @@
 ---
 name: prd-writer
-description: 写产品需求文档（PRD）。**触发场景**：用户说"写 PRD"、"产品需求文档"、"draft a PRD"、"为 XX 功能写规格"、"功能设计文档"。借鉴 Aakash Gupta 的方法论：先问澄清问题，再生成结构化 PRD。
+description: 写产品需求文档（PRD）。**触发场景**：用户说"写 PRD"、"产品需求文档"、"draft a PRD"、"为 XX 功能写规格"、"功能设计文档"。方法：先问澄清问题，再生成结构化 PRD。
 ---
 
-# PRD Writer SKILL
+# PRD 编写 SKILL
 
-> 来源：Aakash Gupta 的 PRD writing 方法 + 业界标准结构。
-> 关键原则：永不盲生成（never generate blind）。
+> 关键原则：永不盲生成（never generate blind）。先澄清，再动笔。
 
 ---
 

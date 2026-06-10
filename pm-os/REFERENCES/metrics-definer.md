@@ -5,7 +5,7 @@ description: 定义功能或产品的成功指标（主指标 + 护栏 + 反指�
 
 # 指标定义 SKILL
 
-> 借鉴 Aakash Gupta 的"primary + guardrail + anti-metric"三件套。
+> 三件套：主指标(primary) + 护栏(guardrail) + 反指标(anti-metric)。
 > 哲学：定义指标比追指标更难。一个错误的指标会让团队做错的事 6 个月。
 
 ---

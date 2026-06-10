@@ -1,12 +1,13 @@
 ---
 name: business-model-canvas
-description: 用 9 格商业模式画布分析任何业务的核心运作逻辑。**触发场景**：用户说"商业模式"、"商业画布"、"BMC"、"如何赚钱"、"价值主张"、"客户细分"、"unit economics"、"业务怎么转"。
+description: 用 9 格商业模式画布分析任何业务的核心运作逻辑。**触发场景**：用户说"商业模式"、"商业画布"、"BMC"、"如何赚钱"、"价值主张"、"客户细分"、"业务怎么转"。注意：如果用户问的是"定价/为什么这么贵/沉淀利润/unit economics"等具体定价问题，优先调用 `pricing-reverse-engineering` skill。
 ---
 
-# 商业模式画布 SKILL
+# 商业画布 SKILL
 
-> 基于 Alexander Osterwalder 的 Business Model Canvas 经典框架。
+> 基于 9 格商业模式画布经典框架。
 > 输出目标：让任何人 5 分钟看懂这个业务怎么运作。
+> **协同**：涉及定价细节时，调用 `pricing-reverse-engineering` 补充；涉及创始人战略时，调用 `founder-profile` 补充。
 
 ---
 

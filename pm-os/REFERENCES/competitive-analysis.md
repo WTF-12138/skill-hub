@@ -1,12 +1,12 @@
 ---
 name: competitive-analysis
-description: 系统化分析竞争对手并识别市场机会空白。**触发场景**：用户说"竞品分析"、"对比 X 和 Y"、"X vs Y"、"竞争格局"、"我们的对手"、"市场上还有谁在做"、"feature comparison"。区别于 product-archaeology（聚焦单产品时空），此 skill 聚焦多产品横向对比与差异化机会识别。
+description: 系统化分析竞争对手并识别市场机会空白。**触发场景**：用户说"竞品分析"、"对比 X 和 Y"、"X vs Y"、"竞争格局"、"我们的对手"、"市场上还有谁在做"、"feature comparison"。区别于 product-archaeology（聚焦单产品时空），此 skill 聚焦多产品横向对比与差异化机会识别。**强制铁律**：每个被对比的产品都必须先调用「产品体验员」实地走查，不允许只用搜索结果对比。
 ---
 
 # 竞品分析 SKILL
 
-> 核心方法论：借鉴 Aakash Gupta 的 "Smart/Weak/Implications" 三段式 + Insight-Impact-Opportunity 框架。
 > 输出目标：可执行的差异化战略，不是 feature list 复述。
+> **强制**：每个被对比的产品都必须由「产品体验员」实地访问，关键定价点由「定价侦探」反推，用户评价由「用户声音侦察员」挖掘。
 
 ---
 
