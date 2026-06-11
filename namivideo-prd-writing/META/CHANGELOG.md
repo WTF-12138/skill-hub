@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## v2026.06.11 — 恢复完整 PRD 工作副本
+
+**版本主题**：以本地 `namivideo` 内容覆盖更新 skill 主体，恢复正式功能 PRD、状态台账、ADR 0013-0018 与跨平台 hook。
+
+### 新增
+- `AGENTS.md` 作为 Codex 目录规范入口
+- `prd/features/` 下正式功能 PRD 与归档 PRD
+- `prd/_document-status.md`、`prd/_open-items-register.md`、`prd/_workspace-maintenance-audit.md`
+- ADR 0013-0018，并将 0001 / 0003 移入 `decisions/adr/archived/`
+- `.codex/hooks/` 与 Windows PowerShell hook 入口
+
+### 调整
+- README / SKILL / prd README 描述改为“PRD 协作知识包”，不再声明只承载规范
+- `.gitignore` 增加本地 agent 状态与临时目录排除
+
+---
+
 ## v2026.06.07 — 去除实际 PRD 内容
 
 **版本主题**：skill-hub 只保留 PRD 写作规范与校验工具，实际 PRD 内容回收到 `nami-pvideo/spec` 作为唯一真源。

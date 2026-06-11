@@ -1,8 +1,8 @@
 # namivideo-prd-writing
 
-> 「纳米P视频」PRD 撰写规范包 — PRD 写作宪法 + 全局规范 + ADR + 自动校验 hook
+> 「纳米P视频」PRD 协作知识包 — PRD 写作宪法 + 全局规范 + ADR + 正式功能 PRD + 自动校验 hook
 
-本 skill 只分发写作规范和校验工具，不承载实际功能 PRD 内容。实际 PRD、PRD 草稿、API 和 CMS 字段说明以 [`nami-pvideo/spec`](https://github.com/nami-pvideo/spec) 为真源。
+本 skill 分发纳米P视频 Web 产品需求空间的当前工作副本，覆盖规范、决策记录、正式功能 PRD、状态台账与跨平台校验工具。使用前先读 `AGENTS.md` / `CLAUDE.md`，涉及规范调整时先立 ADR，再改实践。
 
 ---
 
@@ -10,16 +10,14 @@
 
 | 模块 | 路径 | 用途 |
 |------|------|------|
+| 项目规则 | `AGENTS.md` / `CLAUDE.md` | 产品命名、目录结构、红线、自检纪律 |
 | PRD 写作宪法 | `prd/_prd-writing-guide.md` | 角色心智、输出结构、状态机、异常 checklist、自检清单 |
 | 全局异常文案规范 | `prd/_global-exception-conventions.md` | 统一异常提示与反馈文案 |
-| 全局埋点规范 | `prd/_global-tracking-conventions.md` | 埋点字段命名与 6 列清单表 |
-| 架构决策记录 | `decisions/adr/` | 12 条 ADR（去 UI 化 / 文档独立可读 / 信息密度等） |
-| PostToolUse hook | `.claude/hooks/` | prd-ui-scan.sh（UI 描述自动扫描）+ spec-change-refs.sh（规范变更影响检测） |
-
-## 实际 PRD 真源
-
-- 正式 PRD / 草稿 / API / CMS 字段说明：`nami-pvideo/spec`
-- 本仓库不再保留 `prd/features/` 和 `prd/archived/` 的实际内容，避免 skill 分发包与 spec 仓库发生真源漂移。
+| 全局埋点规范 | `prd/_global-tracking-conventions.md` | 埋点字段命名、上报通道、去重防抖和异常上报策略 |
+| 正式功能 PRD | `prd/features/` | 首页、会员、视频生成、创作工具、素材库、审核链路等功能 PRD |
+| 状态台账 | `prd/_document-status.md` / `prd/_open-items-register.md` / `prd/_workspace-maintenance-audit.md` | 文档状态、开放问题、空间维护审计 |
+| 架构决策记录 | `decisions/adr/` | ADR 0002-0018；0001/0003 已归档到 `decisions/adr/archived/` |
+| PostToolUse hook | `.claude/hooks/` / `.codex/hooks/` | PRD 去 UI 化扫描 + 规范变更影响检测 |
 
 ## 安装
 

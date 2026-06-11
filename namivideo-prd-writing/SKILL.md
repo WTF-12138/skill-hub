@@ -1,29 +1,30 @@
 ---
 name: namivideo-prd-writing
 description: |
-  「纳米P视频」PRD 撰写规范包。覆盖 Web 产品 PRD 写作规则、
-  全局规范维护、架构决策记录，以及 PostToolUse 自动校验。
-  本 skill 不承载实际功能 PRD 内容；实际 PRD 以 nami-pvideo/spec 为真源。
+  「纳米P视频」PRD 协作知识包。覆盖 Web 产品 PRD 写作规则、
+  全局规范维护、架构决策记录、正式功能 PRD、状态台账，以及 PostToolUse 自动校验。
 
   覆盖场景：
-  - 在实际 PRD 真源仓库撰写新功能 PRD
+  - 撰写、评审或微改纳米P视频功能 PRD
   - 微改既有 PRD（不增章原则，ADR 0002/0009）
   - 制定/更新全局规范（异常文案、埋点字段）
   - 立 ADR 决策记录（decisions/adr/）
+  - 维护文档状态台账与开放问题清单
 
   主要文件路由：
-  - CLAUDE.md：项目宪法（命名约定 / 目录结构 / 自检纪律）
+  - AGENTS.md / CLAUDE.md：项目宪法（命名约定 / 目录结构 / 自检纪律）
   - prd/_prd-writing-guide.md：PRD 写作宪法（角色 / 输入 / 输出 / 状态机 / 异常 / 验收）
   - prd/_global-exception-conventions.md：全局异常提示与反馈文案规范
   - prd/_global-tracking-conventions.md：全局数据埋点字段与命名规范
-  - decisions/adr/：12 条架构决策记录
-  - .claude/hooks/prd-ui-scan.sh：PRD 去 UI 化自动扫描
-  - .claude/hooks/spec-change-refs.sh：规范变更影响检测
+  - prd/features/：正式功能 PRD
+  - prd/_document-status.md / prd/_open-items-register.md / prd/_workspace-maintenance-audit.md：状态台账
+  - decisions/adr/：架构决策记录（0001 / 0003 已归档）
+  - .claude/hooks/ 与 .codex/hooks/：PRD 去 UI 化扫描与规范变更影响检测
 
   工作流程：
-  1. 读取 CLAUDE.md，确认产品名约定与红线
+  1. 读取 AGENTS.md / CLAUDE.md，确认产品名约定与红线
   2. 读取 prd/_prd-writing-guide.md，掌握输出结构与自检清单
-  3. 按场景撰写：新 feature / 微改 / 全局规范 / ADR；实际 PRD 写入 spec 仓库
+  3. 按场景撰写：新 feature / 微改 / 全局规范 / ADR / 状态台账
   4. 写完后在同一轮跑 prd-ui-scan.sh 校验（PostToolUse hook 兜底）
 
   触发：纳米P视频、PRD、写 PRD、产品需求文档、namivideo、
@@ -35,36 +36,41 @@ description: |
 
 # namivideo-prd-writing
 
-> 「纳米P视频」Web 产品的 PRD 撰写规范包。实际 PRD 内容不随 skill 分发，以 `nami-pvideo/spec` 为真源。
+> 「纳米P视频」Web 产品的 PRD 协作知识包，覆盖规范、决策、功能 PRD、状态台账与自动校验。
 
 ## 目录总览
 
 ```
 namivideo-prd-writing/
-├── CLAUDE.md                              # 项目宪法（产品名 / 目录 / 红线 / 自检）
+├── AGENTS.md                              # Codex 目录规范（产品名 / 目录 / 红线 / 自检）
+├── CLAUDE.md                              # Claude Code 目录规范（同源约束）
 ├── .claude/
 │   ├── settings.json                      # PostToolUse hook 注册
 │   └── hooks/
 │       ├── prd-ui-scan.sh                 # PRD 去 UI 化扫描（退出码 2 = 违规）
 │       └── spec-change-refs.sh            # 规范变更影响检测（软通知）
 ├── prd/
-│   ├── README.md                         # 本目录只承载规范，不承载实际 PRD
+│   ├── README.md                          # PRD 目录说明
 │   ├── _prd-writing-guide.md              # PRD 写作宪法
 │   ├── _global-exception-conventions.md   # 全局异常文案规范
-│   └── _global-tracking-conventions.md    # 全局埋点规范
+│   ├── _global-tracking-conventions.md    # 全局埋点规范
+│   ├── _document-status.md                # 文档状态台账
+│   ├── _open-items-register.md            # 开放问题清单
+│   ├── _workspace-maintenance-audit.md    # 工作空间维护审计
+│   └── features/                          # 正式功能 PRD
 └── decisions/
-    └── adr/                               # 架构决策记录（12 条）
+    └── adr/                               # 架构决策记录
 ```
 
 ## 工作模式
 
 ### 1. 新功能 PRD
 
-1. 在实际 PRD 真源仓库创建或修改对应 PRD；当前默认真源是 `nami-pvideo/spec`
+1. 在 `prd/features/` 下创建或修改对应 PRD
 2. 遵循 `_prd-writing-guide.md` 的输出结构（TL;DR → 需求 → 状态机 → 异常 → 埋点 → 验收）
 3. 异常文案内联完整内容 + 来源锚点（不只引锚点）
 4. 埋点遵循 `_global-tracking-conventions.md` §5 的 6 列清单表
-5. 写完跑 `bash .claude/hooks/prd-ui-scan.sh <文件路径>` 校验
+5. 写完跑 `.claude/hooks/prd-ui-scan.*` 或 `.codex/hooks/prd-ui-scan.*` 校验
 
 ### 2. 微改既有 PRD
 

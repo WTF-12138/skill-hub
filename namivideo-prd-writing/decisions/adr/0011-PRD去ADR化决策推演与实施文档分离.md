@@ -30,7 +30,7 @@ PRD 全域去 ADR 化。规范层文档（`_prd-writing-guide.md`、全局异常
 ### 1. 红线（写入 `_prd-writing-guide.md` §10.3）
 
 **禁止**：PRD 正文、§0 元信息表、§11 附录、§12 变更历史里出现：
-- ADR 链接（`[ADR XXXX](../../../decisions/adr/...)`）
+- ADR 链接写法示例（纯文本）：`ADR XXXX` 或 `decisions/adr/<文件名>`，不得放入 PRD 正文作为 Markdown 链接
 - 「ADR NNNN」编号引用
 - 「见 ADR X」「遵 ADR X」「按 ADR X」「参见 ADR X」等指向性字样
 - 「建议新写 ADR」「待 ADR 沉淀」等待办性字样

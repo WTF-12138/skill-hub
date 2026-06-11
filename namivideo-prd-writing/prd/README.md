@@ -1,5 +1,5 @@
-# PRD Writing Standards
+# PRD Directory
 
-This directory contains writing standards and validation rules only.
+This directory contains the current Nami P Video PRD workspace: writing standards, global conventions, document status files, and feature PRDs.
 
-Actual Nami P Video PRDs, drafts, API documents, and CMS field documents live in the `nami-pvideo/spec` repository. Do not add feature PRD content under this skill package; keeping product content out of `skill-hub` prevents truth-source drift between the reusable skill and the product spec repository.
+Before editing `prd/**/*.md`, read `../AGENTS.md`, `../CLAUDE.md`, and the relevant global convention files. After editing a PRD, run the local `prd-ui-scan` hook from `.claude/hooks/` or `.codex/hooks/` in the same turn.

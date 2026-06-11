@@ -7,12 +7,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_response.filePath // .tool_input.file_path' | tr -d '\\r' | { read -r f; bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/prd-ui-scan.sh\" \"$f\"; }",
+            "command": "node .claude/hooks/run-hook.js prd-ui-scan",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "jq -r '.tool_response.filePath // .tool_input.file_path' | tr -d '\\r' | { read -r f; bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/spec-change-refs.sh\" \"$f\"; }",
+            "command": "node .claude/hooks/run-hook.js spec-change-refs",
             "timeout": 15
           }
         ]

@@ -14,3 +14,9 @@
 *.bak
 *.bak.*
 .l*.bak/
+
+# Local agent state
+.claude/settings.local.json
+**/.claude/settings.local.json
+.codex/tmp/
+**/.codex/tmp/

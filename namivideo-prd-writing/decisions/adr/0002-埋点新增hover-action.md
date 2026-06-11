@@ -6,7 +6,7 @@
 | 日期 | 2026-05-01 |
 | 作者 | 李默 |
 | 影响范围 | `prd/_global-tracking-conventions.md`、`prd/features/homepage/homepage.md` |
-| 关联 ADR | [0001](./0001-规范文档首轮优化.md) |
+| 关联 ADR | [0001](./archived/0001-规范文档首轮优化.md) |
 
 ## 背景
 

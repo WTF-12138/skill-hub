@@ -1,0 +1,21 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .codex/hooks/run-hook.js prd-ui-scan",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "node .codex/hooks/run-hook.js spec-change-refs",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
