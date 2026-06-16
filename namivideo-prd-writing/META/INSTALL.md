@@ -5,7 +5,7 @@
 ```bash
 cd ~/.claude/skills
 git clone --filter=blob:none --no-checkout \
-  git@github.com:nami-pvideo/skill-hub.git _skill-hub-tmp
+  https://github.com/WTF-12138/skill-hub.git _skill-hub-tmp
 cd _skill-hub-tmp
 git sparse-checkout init --cone
 git sparse-checkout set namivideo-prd-writing
@@ -17,7 +17,7 @@ cd .. && rm -rf _skill-hub-tmp
 ## 方式 2：克隆整个 hub，软链需要的 skill
 
 ```bash
-git clone git@github.com:nami-pvideo/skill-hub.git ~/repos/skill-hub
+git clone https://github.com/WTF-12138/skill-hub.git ~/repos/skill-hub
 ln -s ~/repos/skill-hub/namivideo-prd-writing ~/.claude/skills/namivideo-prd-writing
 ```
 
@@ -25,7 +25,7 @@ ln -s ~/repos/skill-hub/namivideo-prd-writing ~/.claude/skills/namivideo-prd-wri
 
 ```bash
 cd ~/.claude/skills
-curl -L https://github.com/nami-pvideo/skill-hub/archive/refs/heads/main.tar.gz \
+curl -L https://github.com/WTF-12138/skill-hub/archive/refs/heads/main.tar.gz \
   | tar -xz --strip-components=1 skill-hub-main/namivideo-prd-writing
 ```
 

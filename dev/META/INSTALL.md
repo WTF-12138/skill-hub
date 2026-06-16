@@ -9,7 +9,7 @@
 ```bash
 cd ~/.claude/skills
 git clone --filter=blob:none --no-checkout \
-  git@github.com:nami-pvideo/skill-hub.git _skill-hub-tmp
+  https://github.com/WTF-12138/skill-hub.git _skill-hub-tmp
 cd _skill-hub-tmp
 git sparse-checkout init --cone
 git sparse-checkout set dev
@@ -21,7 +21,7 @@ cd .. && rm -rf _skill-hub-tmp
 或克隆整个 hub 后软链：
 
 ```bash
-git clone git@github.com:nami-pvideo/skill-hub.git ~/repos/skill-hub
+git clone https://github.com/WTF-12138/skill-hub.git ~/repos/skill-hub
 ln -s ~/repos/skill-hub/dev ~/.claude/skills/namivideo-creation-tools
 ```
 

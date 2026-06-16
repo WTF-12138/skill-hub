@@ -6,8 +6,8 @@
 
 - **李默的助手**（主入口）：执行型 PM，覆盖需求澄清 → 方案 → PRD → 原型
 - **6 个 subagent**：research-scout / ux-designer / growth-operator / strategy-reviewer / prd-writer / skill-curator
-- **6 个 slash command**：`/research` `/proto` `/prd` `/jobs-review` `/xl-question` `/yiming-loop`
-- **44 个 skill**，按六类组织：research(5) / planning(3) / design(7) / growth(10) / thinking(3) / utils(16)
+- **7 个 slash command**：`/research` `/proto` `/prd` `/heartbeat` `/jobs-review` `/xl-question` `/yiming-loop`
+- **37 个 skill**，按六类组织：research(5) / planning(3) / design(8) / growth(7) / thinking(3) / utils(11)
 - **3 个思维模型**：张一鸣 / 乔布斯 / 张小龙（作为可 invoke 的 skill，不是独立人设）
 
 ## 目录结构
@@ -17,14 +17,15 @@ pm-limo/
 ├── CLAUDE.md                       # 李默的助手主入口 + 路由表
 ├── .claude/
 │   ├── settings.json               # 权限白名单 + hooks
+│   ├── hooks/                       # 提示与规范提醒
 │   ├── agents/                     # 6 个 subagent
 │   ├── skills/
 │   │   ├── research/               # 调研类（5）
 │   │   ├── planning/               # 规划类（3）
-│   │   ├── design/                 # 设计类（7）
-│   │   ├── growth/                 # 运营类（10）
+│   │   ├── design/                 # 设计类（8）
+│   │   ├── growth/                 # 运营类（7）
 │   │   ├── thinking/               # 思维模型（3）
-│   │   └── utils/                  # 基础工具（16）
+│   │   └── utils/                  # 基础工具（11）
 │   └── commands/                   # 斜杠命令
 ├── memory/                         # 长期记忆 YYYY-MM-DD.md
 ├── projects/                       # 实际项目产出
@@ -62,7 +63,7 @@ pm-limo/
 | 乔布斯产品战略官 | `skills/thinking/steve-jobs-skill/` + `commands/jobs-review.md` |
 | 小龙产品规划师 | `skills/thinking/zhangxiaolong-perspective/` + `commands/xl-question.md` |
 
-原始备份在 `archive/`，只读不动。
+原始备份如需保留，放在本地 `archive/`，该目录已被 `.gitignore` 排除。
 
 ## 红线（即便在 auto-accept）
 
